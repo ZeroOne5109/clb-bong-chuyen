@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CLB Bóng Chuyền Trần Hưng Đạo</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Be Vietnam Pro"', 'system-ui', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    :root {
+      --bg: #070b14;
+      --card: rgba(15, 23, 42, 0.75);
+      --border: rgba(255, 255, 255, 0.08);
+      --accent: #f59e0b;
+      --accent-soft: rgba(245, 158, 11, 0.15);
+      --blue: #3b82f6;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: "Be Vietnam Pro", system-ui, sans-serif;
+      background: var(--bg);
+      min-height: 100vh;
+      color: #e2e8f0;
+      overflow-x: hidden;
+    }
+
+    /* Ambient background */
+    .bg-glow {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 70% 50% at 50% -10%, rgba(59, 130, 246, 0.18), transparent 60%),
+        radial-gradient(ellipse 50% 40% at 90% 90%, rgba(245, 158, 11, 0.1), transparent 50%),
+        radial-gradient(ellipse 40% 30% at 10% 80%, rgba(99, 102, 241, 0.08), transparent 50%);
+    }
+
+    .grid-pattern {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, black, transparent);
+    }
+
+    .card {
+      position: relative;
+      z-index: 10;
+      background: var(--card);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      box-shadow:
+        0 0 0 1px rgba(255,255,255,0.03),
+        0 25px 50px -12px rgba(0,0,0,0.5),
+        0 0 80px -20px rgba(59, 130, 246, 0.15);
+    }
+
+    .input {
+      width: 100%;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 14px;
+      padding: 13px 16px;
+      font-size: 14px;
+      color: #f1f5f9;
+      outline: none;
+      transition: all 0.2s ease;
+    }
+
+    .input::placeholder {
+      color: #64748b;
+    }
+
+    .input:focus {
+      border-color: rgba(59, 130, 246, 0.6);
+      background: rgba(59, 130, 246, 0.06);
+      box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.12);
+    }
+
+    .label {
+      display: block;
+      font-size: 13px;
+      font-weight: 500;
+      color: #94a3b8;
+      margin-bottom: 8px;
+      letter-spacing: 0.01em;
+    }
+
+    .unit {
+      position: absolute;
+      right: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 12px;
+      font-weight: 600;
+      color: #64748b;
+      pointer-events: none;
+    }
+
+    /* Radio */
+    .radio-wrap input { display: none; }
+    .radio-box {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,0.08);
+      background: rgba(255,255,255,0.03);
+      font-size: 14px;
+      font-weight: 500;
+      color: #94a3b8;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .radio-wrap input:checked + .radio-box {
+      border-color: rgba(59, 130, 246, 0.7);
+      background: rgba(59, 130, 246, 0.12);
+      color: #93c5fd;
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+    }
+    .radio-box:hover {
+      border-color: rgba(255,255,255,0.15);
+      background: rgba(255,255,255,0.05);
+    }
+
+    /* Select */
+    select.input {
+      appearance: none;
+      cursor: pointer;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%2364748b' viewBox='0 0 16 16'%3E%3Cpath d='M4.646 6.646a.5.5 0 01.708 0L8 9.293l2.646-2.647a.5.5 0 11.708.708l-3 3a.5.5 0 01-.708 0l-3-3a.5.5 0 010-.708z'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 14px center;
+      padding-right: 40px;
+    }
+
+    select.input option {
+      background: #0f172a;
+      color: #e2e8f0;
+    }
+
+    /* Buttons */
+    .btn-primary {
+      background: linear-gradient(135deg, #3b82f6 0%, #6366f1 100%);
+      color: white;
+      font-weight: 600;
+      font-size: 14px;
+      padding: 14px 24px;
+      border-radius: 14px;
+      border: none;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      box-shadow: 0 4px 20px -4px rgba(59, 130, 246, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 28px -4px rgba(59, 130, 246, 0.6);
+    }
+    .btn-primary:active {
+      transform: translateY(0);
+    }
+    .btn-primary:disabled {
+      opacity: 0.7;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: #94a3b8;
+      font-weight: 500;
+      font-size: 14px;
+      padding: 14px 20px;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,0.1);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .btn-ghost:hover {
+      background: rgba(255,255,255,0.05);
+      color: #e2e8f0;
+      border-color: rgba(255,255,255,0.18);
+    }
+
+    /* Bounce box */
+    .bounce-box {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.08), rgba(245, 158, 11, 0.03));
+      border: 1px solid rgba(245, 158, 11, 0.15);
+      border-radius: 16px;
+      padding: 16px;
+    }
+
+    /* Error */
+    .error-box {
+      background: rgba(239, 68, 68, 0.1);
+      border: 1px solid rgba(239, 68, 68, 0.25);
+      color: #fca5a5;
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    /* Success */
+    .success-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #10b981, #059669);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 24px -6px rgba(16, 185, 129, 0.5);
+    }
+
+    .summary-card {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 16px;
+      padding: 20px;
+    }
+
+    /* Animations */
+    .fade-up {
+      animation: fadeUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .spin {
+      animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Hide number spinner */
+    input[type=number]::-webkit-inner-spin-button,
+    input[type=number]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+    input[type=number] { -moz-appearance: textfield; }
+
+    /* Header accent line */
+    .header-line {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(245,158,11,0.4), transparent);
+    }
+  </style>
+</head>
+<body class="flex items-center justify-center min-h-screen p-4 sm:p-6">
+
+  <div class="bg-glow"></div>
+  <div class="grid-pattern"></div>
+
+  <main class="w-full max-w-[440px] relative z-10 fade-up">
+
+    <div class="card overflow-hidden">
+
+      <!-- Header -->
+      <div class="px-7 pt-8 pb-6 relative">
+        <div class="flex items-center gap-4">
+          <div class="w-[52px] h-[52px] rounded-2xl bg-gradient-to-br from-amber-400 to-amber-600 flex items-center justify-center shadow-lg shadow-amber-500/25 shrink-0">
+            <svg class="w-7 h-7 text-slate-900" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"/>
+              <path d="M11.1 7.1a16.55 16.55 0 0 1 10.9 4"/>
+              <path d="M12 12a12.6 12.6 0 0 1-8.7 5"/>
+              <path d="M16.8 13.6a16.55 16.55 0 0 1-9 7.5"/>
+              <path d="M20.7 17a12.8 12.8 0 0 0-8.7-5 13.3 13.3 0 0 1 0-10"/>
+              <path d="M6.3 3.8a16.55 16.55 0 0 0 1.9 11.5"/>
+            </svg>
+          </div>
+          <div>
+            <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-amber-400/90 mb-1">Tuyển thành viên</p>
+            <h1 class="text-[19px] sm:text-[21px] font-bold text-white leading-snug tracking-tight">
+              CLB Bóng Chuyền<br>Trần Hưng Đạo
+            </h1>
+          </div>
+        </div>
+        <div class="mt-5 flex items-center gap-2 text-[13px] text-slate-400">
+          <svg class="w-3.5 h-3.5 text-amber-500/80 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+          </svg>
+          An Hưng, Hải Phòng
+        </div>
+      </div>
+
+      <div class="header-line mx-7"></div>
+
+      <!-- Form -->
+      <form id="clubForm" class="px-7 py-7 space-y-5" novalidate>
+
+        <!-- Họ tên + Lớp -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="hoten" class="label">Họ và tên</label>
+            <input id="hoten" name="hoten" type="text" placeholder="Nguyễn Văn Dương" required class="input" />
+          </div>
+          <div>
+            <label for="lop" class="label">Lớp</label>
+            <input id="lop" name="lop" type="text" placeholder="12A1" required class="input" />
+          </div>
+        </div>
+
+        <!-- Giới tính -->
+        <div>
+          <span class="label">Giới tính</span>
+          <div class="grid grid-cols-2 gap-3">
+            <label class="radio-wrap">
+              <input type="radio" name="gioitinh" value="Nam" checked />
+              <div class="radio-box">
+                <span class="text-base">♂</span> Nam
+              </div>
+            </label>
+            <label class="radio-wrap">
+              <input type="radio" name="gioitinh" value="Nữ" />
+              <div class="radio-box">
+                <span class="text-base">♀</span> Nữ
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <!-- Chiều cao + Cân nặng -->
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <label for="chieucao" class="label">Chiều cao</label>
+            <div class="relative">
+              <input id="chieucao" name="chieucao" type="number" min="100" max="250" step="0.1" placeholder="175" required class="input pr-11" />
+              <span class="unit">cm</span>
+            </div>
+          </div>
+          <div>
+            <label for="cannang" class="label">Cân nặng</label>
+            <div class="relative">
+              <input id="cannang" name="cannang" type="number" min="25" max="200" step="0.1" placeholder="62.5" required class="input pr-11" />
+              <span class="unit">kg</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Độ bật -->
+        <div class="bounce-box">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-[13px] font-medium text-amber-200/80">Khoảng độ bật</span>
+            <span id="bouncePreview" class="text-xs font-semibold text-amber-400/90"></span>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label for="tu" class="text-[11px] text-slate-500 mb-1.5 block font-medium">Từ</label>
+              <div class="relative">
+                <input id="tu" name="tu" type="number" min="0" step="0.1" placeholder="30" required class="input pr-10" style="background: rgba(0,0,0,0.2);" />
+                <span class="unit">cm</span>
+              </div>
+            </div>
+            <div>
+              <label for="den" class="text-[11px] text-slate-500 mb-1.5 block font-medium">Đến</label>
+              <div class="relative">
+                <input id="den" name="den" type="number" min="0" step="0.1" placeholder="60" required class="input pr-10" style="background: rgba(0,0,0,0.2);" />
+                <span class="unit">cm</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Vị trí -->
+        <div>
+          <label for="vitri" class="label">Vị trí muốn chơi</label>
+          <select id="vitri" name="vitri" class="input">
+            <option value="Chủ công">Chủ công</option>
+            <option value="Libero">Libero</option>
+            <option value="Chuyền hai">Chuyền hai</option>
+          </select>
+        </div>
+
+        <!-- Link Facebook -->
+        <div>
+          <label for="facebook" class="label">Link Facebook <span class="text-rose-400">*</span></label>
+          <input id="facebook" name="facebook" type="url" placeholder="https://facebook.com/ten.cua.ban" required class="input" />
+        </div>
+
+        <!-- Error -->
+        <div id="errorBox" class="error-box hidden"></div>
+
+        <!-- Actions -->
+        <div class="pt-1 flex flex-col sm:flex-row gap-3">
+          <button type="submit" id="submitBtn" class="btn-primary flex-1">
+            <span id="btnText">Đăng ký ngay</span>
+            <svg id="btnSpinner" class="hidden w-4 h-4 spin" fill="none" viewBox="0 0 24 24">
+              <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+              <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+            </svg>
+          </button>
+          <button type="button" id="resetBtn" class="btn-ghost">
+            Nhập lại
+          </button>
+        </div>
+      </form>
+
+      <!-- Success State -->
+      <section id="successBox" class="hidden px-7 py-8">
+        <div class="flex flex-col items-center text-center mb-6">
+          <div class="success-icon mb-4">
+            <svg class="w-6 h-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+            </svg>
+          </div>
+          <h2 class="text-lg font-bold text-white mb-1">Đăng ký thành công</h2>
+          <p class="text-sm text-slate-400">Thông tin đã được lưu vào hệ thống</p>
+        </div>
+
+        <dl id="summaryList" class="summary-card grid grid-cols-2 gap-x-4 gap-y-4 text-sm mb-6"></dl>
+
+        <button type="button" id="editAgainBtn" class="btn-ghost w-full">
+          Đăng ký thêm thành viên
+        </button>
+      </section>
+    </div>
+
+    <p class="text-center text-[12px] text-slate-600 mt-6 tracking-wide">
+      CLB Bóng Chuyền Trần Hưng Đạo · Hải Phòng
+    </p>
+  </main>
+
+  <script>
+    // =====================================================
+    // ⚠️ DÁN URL WEB APP GOOGLE APPS SCRIPT VÀO ĐÂY
+    // =====================================================
+    const GOOGLE_SCRIPT_URL = "PASTE_YOUR_GOOGLE_APPS_SCRIPT_URL_HERE";
+
+    const form = document.getElementById('clubForm');
+    const errorBox = document.getElementById('errorBox');
+    const successBox = document.getElementById('successBox');
+    const summaryList = document.getElementById('summaryList');
+    const tuInput = document.getElementById('tu');
+    const denInput = document.getElementById('den');
+    const bouncePreview = document.getElementById('bouncePreview');
+    const resetBtn = document.getElementById('resetBtn');
+    const editAgainBtn = document.getElementById('editAgainBtn');
+    const submitBtn = document.getElementById('submitBtn');
+    const btnText = document.getElementById('btnText');
+    const btnSpinner = document.getElementById('btnSpinner');
+
+    function updateBouncePreview() {
+      const tu = parseFloat(tuInput.value);
+      const den = parseFloat(denInput.value);
+      if (!isNaN(tu) && !isNaN(den)) {
+        if (den < tu) {
+          bouncePreview.textContent = '“Đến” phải ≥ “Từ”';
+          bouncePreview.className = 'text-xs font-semibold text-rose-400';
+        } else {
+          bouncePreview.textContent = `${tu} – ${den} cm`;
+          bouncePreview.className = 'text-xs font-semibold text-amber-400/90';
+        }
+      } else {
+        bouncePreview.textContent = '';
+      }
+    }
+
+    tuInput.addEventListener('input', updateBouncePreview);
+    denInput.addEventListener('input', updateBouncePreview);
+
+    function showError(msg) {
+      errorBox.textContent = msg;
+      errorBox.classList.remove('hidden');
+    }
+
+    function hideError() {
+      errorBox.classList.add('hidden');
+      errorBox.textContent = '';
+    }
+
+    function setLoading(loading) {
+      submitBtn.disabled = loading;
+      if (loading) {
+        btnText.textContent = 'Đang gửi...';
+        btnSpinner.classList.remove('hidden');
+      } else {
+        btnText.textContent = 'Đăng ký ngay';
+        btnSpinner.classList.add('hidden');
+      }
+    }
+
+    form.addEventListener('submit', async function (e) {
+      e.preventDefault();
+      hideError();
+
+      if (!GOOGLE_SCRIPT_URL || GOOGLE_SCRIPT_URL.includes('PASTE_YOUR')) {
+        showError('Chưa cấu hình Google Sheets. Hãy dán URL Web App vào file HTML.');
+        return;
+      }
+
+      const hoten = document.getElementById('hoten').value.trim();
+      const lop = document.getElementById('lop').value.trim();
+      const gioitinhEl = document.querySelector('input[name="gioitinh"]:checked');
+      const chieucao = parseFloat(document.getElementById('chieucao').value);
+      const cannang = parseFloat(document.getElementById('cannang').value);
+      const tu = parseFloat(tuInput.value);
+      const den = parseFloat(denInput.value);
+      const vitri = document.getElementById('vitri').value;
+      const facebook = document.getElementById('facebook').value.trim();
+
+      if (!hoten || !lop) {
+        showError('Vui lòng nhập đầy đủ Họ và tên và Lớp.');
+        return;
+      }
+      if (!gioitinhEl) {
+        showError('Vui lòng chọn Giới tính.');
+        return;
+      }
+      if (isNaN(chieucao) || chieucao <= 0 || isNaN(cannang) || cannang <= 0) {
+        showError('Vui lòng nhập Chiều cao và Cân nặng hợp lệ.');
+        return;
+      }
+      if (isNaN(tu) || isNaN(den) || tu < 0 || den < 0) {
+        showError('Vui lòng nhập đầy đủ khoảng độ bật hợp lệ.');
+        return;
+      }
+      if (den < tu) {
+        showError('Độ bật “Đến” phải lớn hơn hoặc bằng “Từ”.');
+        return;
+      }
+      if (!facebook || !/^(https?:\/\/)?(www\.|m\.|mbasic\.)?(facebook\.com|fb\.com)\/.+/i.test(facebook)) {
+        showError('Vui lòng nhập link Facebook hợp lệ (VD: https://facebook.com/ten.ban).');
+        return;
+      }
+
+      const formData = new FormData();
+      formData.append('hoten', hoten);
+      formData.append('lop', lop);
+      formData.append('gioitinh', gioitinhEl.value);
+      formData.append('chieucao', chieucao);
+      formData.append('cannang', cannang);
+      formData.append('tu', tu);
+      formData.append('den', den);
+      formData.append('vitri', vitri);
+      formData.append('facebook', facebook);
+
+      setLoading(true);
+
+      try {
+        await fetch(GOOGLE_SCRIPT_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          body: formData
+        });
+
+        const items = [
+          { label: 'Họ và tên', value: hoten },
+          { label: 'Lớp', value: lop },
+          { label: 'Giới tính', value: gioitinhEl.value },
+          { label: 'Thể hình', value: `${chieucao} cm · ${cannang} kg` },
+          { label: 'Độ bật', value: `${tu} – ${den} cm` },
+          { label: 'Vị trí', value: vitri },
+          { label: 'Facebook', value: facebook, full: true }
+        ];
+
+        summaryList.innerHTML = items.map(item => `
+          <div class="${item.full ? 'col-span-2' : ''}">
+            <dt class="text-[11px] text-slate-500 font-medium uppercase tracking-wider">${item.label}</dt>
+            <dd class="font-semibold text-slate-200 mt-1 break-all">${item.value}</dd>
+          </div>
+        `).join('');
+
+        form.classList.add('hidden');
+        successBox.classList.remove('hidden');
+        successBox.classList.add('fade-up');
+
+      } catch (err) {
+        console.error(err);
+        showError('Không thể gửi dữ liệu. Kiểm tra kết nối mạng hoặc URL Google Script.');
+      } finally {
+        setLoading(false);
+      }
+    });
+
+    resetBtn.addEventListener('click', function () {
+      form.reset();
+      hideError();
+      bouncePreview.textContent = '';
+    });
+
+    editAgainBtn.addEventListener('click', function () {
+      successBox.classList.add('hidden');
+      form.classList.remove('hidden');
+      form.reset();
+      bouncePreview.textContent = '';
+    });
+  </script>
+</body>
+</html>
