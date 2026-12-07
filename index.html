@@ -39,7 +39,6 @@
       overflow-x: hidden;
     }
 
-    /* Ambient background */
     .bg-glow {
       position: fixed;
       inset: 0;
@@ -89,14 +88,18 @@
       transition: all 0.2s ease;
     }
 
-    .input::placeholder {
-      color: #64748b;
-    }
+    .input::placeholder { color: #64748b; }
 
     .input:focus {
       border-color: rgba(59, 130, 246, 0.6);
       background: rgba(59, 130, 246, 0.06);
       box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.12);
+    }
+
+    textarea.input {
+      resize: vertical;
+      min-height: 76px;
+      line-height: 1.5;
     }
 
     .label {
@@ -119,7 +122,6 @@
       pointer-events: none;
     }
 
-    /* Radio */
     .radio-wrap input { display: none; }
     .radio-box {
       display: flex;
@@ -147,7 +149,6 @@
       background: rgba(255,255,255,0.05);
     }
 
-    /* Select */
     select.input {
       appearance: none;
       cursor: pointer;
@@ -162,7 +163,6 @@
       color: #e2e8f0;
     }
 
-    /* Buttons */
     .btn-primary {
       background: linear-gradient(135deg, #3b82f6 0%, #6366f1 100%);
       color: white;
@@ -183,9 +183,7 @@
       transform: translateY(-1px);
       box-shadow: 0 8px 28px -4px rgba(59, 130, 246, 0.6);
     }
-    .btn-primary:active {
-      transform: translateY(0);
-    }
+    .btn-primary:active { transform: translateY(0); }
     .btn-primary:disabled {
       opacity: 0.7;
       cursor: not-allowed;
@@ -209,7 +207,6 @@
       border-color: rgba(255,255,255,0.18);
     }
 
-    /* Bounce box */
     .bounce-box {
       background: linear-gradient(135deg, rgba(245, 158, 11, 0.08), rgba(245, 158, 11, 0.03));
       border: 1px solid rgba(245, 158, 11, 0.15);
@@ -217,7 +214,13 @@
       padding: 16px;
     }
 
-    /* Error */
+    .questions-box {
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 16px;
+      padding: 16px;
+    }
+
     .error-box {
       background: rgba(239, 68, 68, 0.1);
       border: 1px solid rgba(239, 68, 68, 0.25);
@@ -228,7 +231,6 @@
       font-weight: 500;
     }
 
-    /* Success */
     .success-icon {
       width: 52px;
       height: 52px;
@@ -247,7 +249,6 @@
       padding: 20px;
     }
 
-    /* Animations */
     .fade-up {
       animation: fadeUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
@@ -256,19 +257,13 @@
       to   { opacity: 1; transform: translateY(0); }
     }
 
-    .spin {
-      animation: spin 0.8s linear infinite;
-    }
-    @keyframes spin {
-      to { transform: rotate(360deg); }
-    }
+    .spin { animation: spin 0.8s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
 
-    /* Hide number spinner */
     input[type=number]::-webkit-inner-spin-button,
     input[type=number]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
     input[type=number] { -moz-appearance: textfield; }
 
-    /* Header accent line */
     .header-line {
       height: 1px;
       background: linear-gradient(90deg, transparent, rgba(245,158,11,0.4), transparent);
@@ -280,7 +275,7 @@
   <div class="bg-glow"></div>
   <div class="grid-pattern"></div>
 
-  <main class="w-full max-w-[440px] relative z-10 fade-up">
+  <main class="w-full max-w-[460px] relative z-10 fade-up">
 
     <div class="card overflow-hidden">
 
@@ -321,18 +316,18 @@
         <!-- Họ tên + Lớp -->
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label for="hoten" class="label">Họ và tên</label>
+            <label for="hoten" class="label">Họ và tên <span class="text-rose-400">*</span></label>
             <input id="hoten" name="hoten" type="text" placeholder="Nguyễn Văn Dương" required class="input" />
           </div>
           <div>
-            <label for="lop" class="label">Lớp</label>
+            <label for="lop" class="label">Lớp <span class="text-rose-400">*</span></label>
             <input id="lop" name="lop" type="text" placeholder="12A1" required class="input" />
           </div>
         </div>
 
         <!-- Giới tính -->
         <div>
-          <span class="label">Giới tính</span>
+          <span class="label">Giới tính <span class="text-rose-400">*</span></span>
           <div class="grid grid-cols-2 gap-3">
             <label class="radio-wrap">
               <input type="radio" name="gioitinh" value="Nam" checked />
@@ -352,14 +347,14 @@
         <!-- Chiều cao + Cân nặng -->
         <div class="grid grid-cols-2 gap-4">
           <div>
-            <label for="chieucao" class="label">Chiều cao</label>
+            <label for="chieucao" class="label">Chiều cao <span class="text-rose-400">*</span></label>
             <div class="relative">
               <input id="chieucao" name="chieucao" type="number" min="100" max="250" step="0.1" placeholder="175" required class="input pr-11" />
               <span class="unit">cm</span>
             </div>
           </div>
           <div>
-            <label for="cannang" class="label">Cân nặng</label>
+            <label for="cannang" class="label">Cân nặng <span class="text-rose-400">*</span></label>
             <div class="relative">
               <input id="cannang" name="cannang" type="number" min="25" max="200" step="0.1" placeholder="62.5" required class="input pr-11" />
               <span class="unit">kg</span>
@@ -370,7 +365,7 @@
         <!-- Độ bật -->
         <div class="bounce-box">
           <div class="flex items-center justify-between mb-3">
-            <span class="text-[13px] font-medium text-amber-200/80">Khoảng độ bật</span>
+            <span class="text-[13px] font-medium text-amber-200/80">Khoảng độ bật <span class="text-rose-400">*</span></span>
             <span id="bouncePreview" class="text-xs font-semibold text-amber-400/90"></span>
           </div>
           <div class="grid grid-cols-2 gap-3">
@@ -393,7 +388,7 @@
 
         <!-- Vị trí -->
         <div>
-          <label for="vitri" class="label">Vị trí muốn chơi</label>
+          <label for="vitri" class="label">Vị trí muốn chơi <span class="text-rose-400">*</span></label>
           <select id="vitri" name="vitri" class="input">
             <option value="Chủ công">Chủ công</option>
             <option value="Libero">Libero</option>
@@ -405,6 +400,26 @@
         <div>
           <label for="facebook" class="label">Link Facebook <span class="text-rose-400">*</span></label>
           <input id="facebook" name="facebook" type="url" placeholder="https://facebook.com/ten.cua.ban" required class="input" />
+        </div>
+
+        <!-- 3 Câu hỏi chia sẻ -->
+        <div class="questions-box space-y-4">
+          <p class="text-[13px] font-semibold text-blue-300/90 tracking-wide">Chia sẻ thêm về bản thân</p>
+
+          <div>
+            <label for="cau1" class="label">1. Điều gì đã đưa em đến bộ môn bóng chuyền này? <span class="text-rose-400">*</span></label>
+            <textarea id="cau1" name="cau1" rows="2" placeholder="VD: Xem các giải đấu, được bạn bè rủ chơi cùng..." required class="input"></textarea>
+          </div>
+
+          <div>
+            <label for="cau2" class="label">2. Lý do em tham gia CLB? <span class="text-rose-400">*</span></label>
+            <textarea id="cau2" name="cau2" rows="2" placeholder="VD: Muốn rèn luyện sức khỏe, giao lưu cùng mọi người..." required class="input"></textarea>
+          </div>
+
+          <div>
+            <label for="cau3" class="label">3. Nếu là thành viên của câu lạc bộ, em nghĩ mình nên và không nên làm gì? <span class="text-rose-400">*</span></label>
+            <textarea id="cau3" name="cau3" rows="2" placeholder="VD: Nên đi tập đúng giờ, hòa đồng; không nên tự ý bỏ tập..." required class="input"></textarea>
+          </div>
         </div>
 
         <!-- Error -->
@@ -451,9 +466,6 @@
   </main>
 
   <script>
-    // =====================================================
-    // ⚠️ DÁN URL WEB APP GOOGLE APPS SCRIPT VÀO ĐÂY
-    // =====================================================
     const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxl4dUC_GT6GbucPfmx-HiRwr4gwKPrkPiiMGrH6rppEwa_nDtNkvFcpmh5eKcdQwHY/exec";
 
     const form = document.getElementById('clubForm');
@@ -513,11 +525,6 @@
       e.preventDefault();
       hideError();
 
-      if (!GOOGLE_SCRIPT_URL || GOOGLE_SCRIPT_URL.includes('PASTE_YOUR')) {
-        showError('Chưa cấu hình Google Sheets. Hãy dán URL Web App vào file HTML.');
-        return;
-      }
-
       const hoten = document.getElementById('hoten').value.trim();
       const lop = document.getElementById('lop').value.trim();
       const gioitinhEl = document.querySelector('input[name="gioitinh"]:checked');
@@ -527,6 +534,9 @@
       const den = parseFloat(denInput.value);
       const vitri = document.getElementById('vitri').value;
       const facebook = document.getElementById('facebook').value.trim();
+      const cau1 = document.getElementById('cau1').value.trim();
+      const cau2 = document.getElementById('cau2').value.trim();
+      const cau3 = document.getElementById('cau3').value.trim();
 
       if (!hoten || !lop) {
         showError('Vui lòng nhập đầy đủ Họ và tên và Lớp.');
@@ -552,6 +562,10 @@
         showError('Vui lòng nhập link Facebook hợp lệ (VD: https://facebook.com/ten.ban).');
         return;
       }
+      if (!cau1 || !cau2 || !cau3) {
+        showError('Vui lòng trả lời đầy đủ cả 3 câu hỏi chia sẻ.');
+        return;
+      }
 
       const formData = new FormData();
       formData.append('hoten', hoten);
@@ -563,6 +577,9 @@
       formData.append('den', den);
       formData.append('vitri', vitri);
       formData.append('facebook', facebook);
+      formData.append('cau1', cau1);
+      formData.append('cau2', cau2);
+      formData.append('cau3', cau3);
 
       setLoading(true);
 
@@ -580,13 +597,16 @@
           { label: 'Thể hình', value: `${chieucao} cm · ${cannang} kg` },
           { label: 'Độ bật', value: `${tu} – ${den} cm` },
           { label: 'Vị trí', value: vitri },
-          { label: 'Facebook', value: facebook, full: true }
+          { label: 'Facebook', value: facebook, full: true },
+          { label: 'Cơ duyên đến với bóng chuyền', value: cau1, full: true },
+          { label: 'Lý do tham gia CLB', value: cau2, full: true },
+          { label: 'Nên & không nên làm khi vào CLB', value: cau3, full: true }
         ];
 
         summaryList.innerHTML = items.map(item => `
           <div class="${item.full ? 'col-span-2' : ''}">
             <dt class="text-[11px] text-slate-500 font-medium uppercase tracking-wider">${item.label}</dt>
-            <dd class="font-semibold text-slate-200 mt-1 break-all">${item.value}</dd>
+            <dd class="font-semibold text-slate-200 mt-1 break-words">${item.value}</dd>
           </div>
         `).join('');
 
